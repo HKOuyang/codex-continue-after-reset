@@ -1,6 +1,6 @@
 #import <AppKit/AppKit.h>
 
-static NSString *const AppTitle = @"Quota Reprise";
+static NSString *const AppTitle = @"Codex Continue After Reset";
 
 static BOOL Armed(NSDictionary *job) {
     return [@[@"armed", @"waiting", @"sending", @"running"] containsObject:job[@"status"] ?: @""];

@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-APP = "Quota Reprise"
+APP = "Codex Continue After Reset"
 LABEL = "local.quota-reprise"
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON = Path(sys.executable).absolute()
@@ -129,9 +129,12 @@ def require_matching_install(app, agent):
 
 def uninstall():
     app, agent = installed_paths()
+    previous_app = app.with_name("Quota Reprise.app")
+    if not (app.exists() or app.is_symlink()) and (previous_app.exists() or previous_app.is_symlink()):
+        app = previous_app
     require_matching_install(app, agent)
     if not app.exists() and not agent.exists():
-        print("Quota Reprise is not installed.")
+        print(f"{APP} is not installed.")
         return
     if launchctl("print", SERVICE, quiet=True).returncode == 0:
         launchctl("bootout", SERVICE)

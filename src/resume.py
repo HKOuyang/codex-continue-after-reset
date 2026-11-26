@@ -12,8 +12,9 @@ import tempfile
 import time
 import uuid
 
-APP = "Quota Reprise"
-SUPPORT = Path.home() / "Library" / "Application Support" / APP
+APP = "Codex Continue After Reset"
+# Keep earlier selections available after the app rename.
+SUPPORT = Path.home() / "Library" / "Application Support" / "Quota Reprise"
 CODEX_IN_BUNDLE = Path("Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex")
 PROMPT = (
     "Continue the unfinished task from where the Codex usage limit interrupted you. "

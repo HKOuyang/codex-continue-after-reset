@@ -1,6 +1,6 @@
-# Quota Reprise
+# Codex Continue After Reset
 
-An unofficial macOS companion that continues selected local Codex chats after their usage allowance returns. Select a running chat or one stopped by a usage limit, then close the picker while the background helper waits.
+**Automatically resume Codex chats after the five-hour usage limit resets.** Pick the chats you want to continue and let the macOS helper wait for quota. It picks up in the same chat and can continue across multiple resets.
 
 ## Requirements
 
@@ -19,7 +19,9 @@ From the repository root, run:
 python3 scripts/setup.py install
 ```
 
-The script builds and ad hoc signs the app, installs it in `~/Applications`, and registers a per-user LaunchAgent. It uses the Python interpreter that ran the installer. Open **Quota Reprise** from Spotlight or Finder.
+The script builds and ad hoc signs the app, installs it in `~/Applications`, and registers a per-user LaunchAgent. It uses the Python interpreter that ran the installer. Open **Codex Continue After Reset** from Spotlight or Finder.
+
+If you installed the earlier **Quota Reprise** build, run the uninstall command below before installing this version. Saved selections carry over.
 
 ## Use
 
@@ -52,7 +54,7 @@ See the [privacy notes](docs/privacy.md) to remove local selections and review w
 
 ## Related projects
 
-Quota Reprise was written independently for a local macOS workflow using the documented Codex App Server. Other projects address the same problem.
+Codex Continue After Reset was written independently for a local macOS workflow using the documented Codex App Server. Other projects address the same problem.
 
 - [Codex Reset](https://github.com/boyso/codex-reset) is a Swift menu-bar companion. Its README was a reference for the existing user experience.
 - [progressrdx/codex-auto-resume](https://github.com/progressrdx/codex-auto-resume) provides a local browser dashboard for monitoring a selected Codex task.
