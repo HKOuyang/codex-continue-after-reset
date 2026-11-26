@@ -16,6 +16,7 @@ PYTHON = Path(sys.executable).absolute()
 APP_NAME = f"{APP}.app"
 PLIST_NAME = f"{LABEL}.plist"
 BACKEND = Path("Contents/Resources/resume.py")
+ICON = "AppIcon.icns"
 DOMAIN = f"gui/{os.getuid()}"
 SERVICE = f"{DOMAIN}/{LABEL}"
 
@@ -29,6 +30,24 @@ def write_plist(path, values, mode="wb"):
         plistlib.dump(values, handle)
 
 
+def compile_appkit(source, binary, sdk):
+    subprocess.run([
+        "/usr/bin/xcrun", "--sdk", "macosx", "clang", "-O2", "-fno-modules", "-fobjc-arc",
+        "-isysroot", sdk, "-mmacosx-version-min=15.0", "-framework", "AppKit", "-framework",
+        "Foundation", str(source), "-o", str(binary),
+    ], check=True)
+
+
+def build_icon(output, sdk):
+    with tempfile.TemporaryDirectory() as directory:
+        renderer = Path(directory) / "render-icon"
+        iconset = Path(directory) / "AppIcon.iconset"
+        iconset.mkdir()
+        compile_appkit(ROOT / "scripts" / "render-icon.m", renderer, sdk)
+        subprocess.run([str(renderer), str(ROOT / "assets" / "app-icon.svg"), str(iconset)], check=True)
+        subprocess.run(["/usr/bin/iconutil", "-c", "icns", str(iconset), "-o", str(output)], check=True)
+
+
 def build_app(directory):
     app = directory / APP_NAME
     contents = app / "Contents"
@@ -40,20 +59,18 @@ def build_app(directory):
     sdk = subprocess.check_output(
         ["/usr/bin/xcrun", "--sdk", "macosx", "--show-sdk-path"], text=True
     ).strip()
-    subprocess.run([
-        "/usr/bin/xcrun", "--sdk", "macosx", "clang", "-O2", "-fno-modules", "-fobjc-arc",
-        "-isysroot", sdk, "-mmacosx-version-min=15.0", "-framework", "AppKit", "-framework",
-        "Foundation", str(ROOT / "src" / "main.m"), "-o", str(binary),
-    ], check=True)
+    compile_appkit(ROOT / "src" / "main.m", binary, sdk)
+    build_icon(contents / "Resources" / ICON, sdk)
     write_plist(contents / "Info.plist", {
         "CFBundleDevelopmentRegion": "en",
         "CFBundleExecutable": APP,
         "CFBundleIdentifier": LABEL,
         "CFBundleName": APP,
         "CFBundleDisplayName": APP,
+        "CFBundleIconFile": ICON,
         "CFBundlePackageType": "APPL",
         "CFBundleShortVersionString": "1.0",
-        "CFBundleVersion": "1",
+        "CFBundleVersion": "2",
         "LSMinimumSystemVersion": "15.0",
         "NSHighResolutionCapable": True,
         "ResumePythonExecutable": str(PYTHON),

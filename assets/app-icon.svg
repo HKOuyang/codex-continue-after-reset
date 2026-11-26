@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Codex Continue After Reset app icon</title>
+  <defs>
+    <path id="cloud" d="M298 671
+      C224 671 166 617 166 551
+      C166 489 211 439 274 429
+      C280 361 336 309 405 309
+      C451 309 492 332 517 369
+      C542 329 586 309 633 317
+      C686 326 727 369 736 422
+      C804 423 858 477 858 546
+      C858 615 803 671 733 671Z"/>
+    <linearGradient id="tile" x1="112" y1="918" x2="885" y2="104" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101831"/>
+      <stop offset=".56" stop-color="#232953"/>
+      <stop offset="1" stop-color="#4a36a5"/>
+    </linearGradient>
+    <radialGradient id="light" cx="679" cy="154" r="710" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8e7bff" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#8e7bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="256" y1="108" x2="752" y2="916" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c6c4ff" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#898fdc" stop-opacity=".20"/>
+    </linearGradient>
+    <linearGradient id="prompt" x1="0" y1="423" x2="0" y2="606" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#dfdfff"/>
+    </linearGradient>
+    <linearGradient id="cloud-fill" x1="600" y1="290" x2="475" y2="694" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a394ff"/>
+      <stop offset=".43" stop-color="#6966e2"/>
+      <stop offset="1" stop-color="#3f369f"/>
+    </linearGradient>
+    <linearGradient id="cloud-edge" x1="512" y1="308" x2="512" y2="671" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d5c9ff" stop-opacity=".80"/>
+      <stop offset="1" stop-color="#7b70de" stop-opacity=".56"/>
+    </linearGradient>
+  </defs>
+  <rect x="104" y="116" width="816" height="816" rx="183" fill="#12162e" opacity=".24"/>
+  <rect x="104" y="104" width="816" height="816" rx="183" fill="url(#tile)"/>
+  <rect x="104" y="104" width="816" height="816" rx="183" fill="url(#light)"/>
+  <rect x="108" y="108" width="808" height="808" rx="179" fill="none" stroke="url(#rim)" stroke-width="8"/>
+  <use href="#cloud" fill="#100f40" opacity=".42" transform="translate(0 14)"/>
+  <use href="#cloud" fill="url(#cloud-fill)" stroke="url(#cloud-edge)" stroke-width="6"/>
+  <g fill="none" stroke="url(#prompt)" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"
+     transform="translate(72 78) scale(.86)">
+    <path d="M256 435 345 512 256 589"/>
+    <path d="M618 512
+      C576 449 549 435 515 435
+      C472 435 438 469 438 512
+      C438 555 472 589 515 589
+      C549 589 576 575 618 512
+      C660 449 687 435 721 435
+      C764 435 798 469 798 512
+      C798 555 764 589 721 589
+      C687 589 660 575 618 512Z"/>
+  </g>
+</svg>

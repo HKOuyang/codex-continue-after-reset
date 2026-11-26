@@ -1,5 +1,7 @@
 # Codex Continue After Reset
 
+<img src="assets/app-icon.svg" width="104" align="right" alt="Terminal chevron and infinity symbol inside a cloud">
+
 **Automatically resume Codex chats after the five-hour usage limit resets.** Pick the chats you want to continue and let the macOS helper wait for quota. It picks up in the same chat and can continue across multiple resets.
 
 ## Requirements
