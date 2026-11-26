@@ -1,0 +1,25 @@
+# Generated app and Python files
+/build/
+*.app/
+*.zip
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Machine-local files and runtime data
+.DS_Store
+._*
+.env
+.env.*
+.codex/
+.quota-reprise-*/
+auth.json
+state.json
+*.lock
+*.log
+*.plist
+*.jsonl
+*.sqlite*
+*.db*
+*.sock
