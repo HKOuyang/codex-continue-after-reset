@@ -70,7 +70,7 @@ def build_app(directory):
         "CFBundleIconFile": ICON,
         "CFBundlePackageType": "APPL",
         "CFBundleShortVersionString": "1.0",
-        "CFBundleVersion": "2",
+        "CFBundleVersion": "3",
         "LSMinimumSystemVersion": "15.0",
         "NSHighResolutionCapable": True,
         "ResumePythonExecutable": str(PYTHON),
